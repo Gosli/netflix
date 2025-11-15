@@ -42,7 +42,8 @@ export default function Header({ onSearch }: HeaderProps = {}) {
         isScrolled ? 'bg-black/90 backdrop-blur-sm' : 'bg-gradient-to-b from-black/50 to-transparent'
       }`}
     >
-      <div className="flex items-center px-4 py-4 md:px-8">
+      {/* Desktop Layout */}
+      <div className="hidden md:flex items-center px-4 py-4 md:px-8">
         {/* Logo */}
         <button
           onClick={() => window.location.href = '/'}
@@ -59,7 +60,7 @@ export default function Header({ onSearch }: HeaderProps = {}) {
         </button>
 
         {/* Desktop Navigation - Left side after logo */}
-        <nav className="hidden md:flex items-center space-x-6 flex-1">
+        <nav className="flex items-center space-x-6 flex-1">
           <button
             onClick={() => window.location.href = '/'}
             className="text-white hover:text-gray-300 transition-colors text-sm"
@@ -141,6 +142,102 @@ export default function Header({ onSearch }: HeaderProps = {}) {
           >
             <svg
               className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              {isMenuOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Layout */}
+      <div className="md:hidden flex items-center justify-between px-4 py-4">
+        {/* Logo */}
+        <button
+          onClick={() => window.location.href = '/'}
+          className="flex items-center cursor-pointer"
+        >
+          <Image
+            src="/Netflix-Logo.png"
+            alt="Netflix"
+            width={120}
+            height={60}
+            className="h-6 w-auto"
+            priority
+          />
+        </button>
+
+        {/* Centered Icons Group */}
+        <div className="flex items-center space-x-4">
+          {/* Search */}
+          <div className="relative">
+            {isSearchOpen ? (
+              <form onSubmit={handleSearch} className="flex items-center">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search..."
+                  className="bg-black/70 border border-white text-white placeholder-gray-400 px-3 py-1 pr-8 text-sm focus:outline-none focus:bg-black/90 transition-colors w-48"
+                  autoFocus
+                />
+                <button
+                  type="button"
+                  onClick={() => setIsSearchOpen(false)}
+                  className="absolute right-2 text-white hover:text-gray-300"
+                >
+                  <MagnifyingGlassIcon className="w-4 h-4" />
+                </button>
+              </form>
+            ) : (
+              <button
+                className="text-white hover:text-gray-300 transition-colors"
+                onClick={() => setIsSearchOpen(true)}
+              >
+                <MagnifyingGlassIcon className="w-5 h-5" />
+              </button>
+            )}
+          </div>
+
+          {/* Notifications */}
+          <button className="text-white hover:text-gray-300 transition-colors">
+            <BellIcon className="w-5 h-5" />
+          </button>
+
+          {/* User Profile */}
+          <button className="hover:opacity-80 transition-opacity">
+            <Image
+              src="/netflix-profile.png"
+              alt="Profile"
+              width={24}
+              height={24}
+              className="rounded-sm"
+            />
+          </button>
+
+          {/* Mobile menu button */}
+          <button
+            className="text-white"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <svg
+              className="w-5 h-5"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
