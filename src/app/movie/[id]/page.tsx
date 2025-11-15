@@ -165,7 +165,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
               {(movie.release_date || movie.first_air_date) && (
                 <div className="flex">
                   <span className="text-gray-400 min-w-[100px]">Released:</span>
-                  <span>{new Date(movie.release_date || movie.first_air_date).getFullYear()}</span>
+                  <span>{new Date(movie.release_date || movie.first_air_date || '').getFullYear()}</span>
                 </div>
               )}
 
