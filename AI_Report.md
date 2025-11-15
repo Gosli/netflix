@@ -7,6 +7,9 @@
 **Development Period:** November 2024
 **AI Tool Used:** Claude Code (Anthropic)
 
+**Live Deployment:** [https://netflix-krishna.vercel.app/](https://netflix-krishna.vercel.app/)
+**GitHub Repository:** [https://github.com/Gosli/netflix](https://github.com/Gosli/netflix)
+
 ---
 
 ## Executive Summary
@@ -354,6 +357,39 @@ curl "https://occ-0-2663-2164.1.nflxso.net/..." -o /public/profile.png
 
 ---
 
+## Deployment
+
+### Production Environment
+
+**Platform:** Vercel
+**URL:** [https://netflix-krishna.vercel.app/](https://netflix-krishna.vercel.app/)
+**Repository:** [https://github.com/Gosli/netflix](https://github.com/Gosli/netflix)
+
+### Deployment Configuration
+
+The application is deployed on Vercel with the following setup:
+- **Framework:** Next.js 16.0.3 with Turbopack
+- **Build Command:** `npm run build`
+- **Output Directory:** `.next`
+- **Environment Variables:** TMDB API key configured in Vercel dashboard
+
+### Continuous Deployment
+
+- Automatic deployments triggered on push to main branch
+- Preview deployments for pull requests
+- Production-optimized builds with automatic caching
+- Edge network distribution for global performance
+
+### Performance Metrics
+
+Vercel deployment provides:
+- Server-side rendering for optimal SEO
+- Edge caching for static assets
+- Automatic image optimization
+- Global CDN distribution
+
+---
+
 ## Technology Stack Details
 
 ### Frontend Framework
@@ -413,6 +449,14 @@ The AI tool (Claude Code) significantly accelerated the development of this Netf
 - **Adaptive learning** from user feedback and requirements
 
 The project demonstrates effective human-AI collaboration, where AI handles implementation details while human oversight guides design decisions and feature priorities.
+
+---
+
+## Project Links
+
+- **Live Application:** [https://netflix-krishna.vercel.app/](https://netflix-krishna.vercel.app/)
+- **GitHub Repository:** [https://github.com/Gosli/netflix](https://github.com/Gosli/netflix)
+- **TMDB API:** [https://www.themoviedb.org/](https://www.themoviedb.org/)
 
 ---
 
